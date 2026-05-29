@@ -56,13 +56,23 @@ function getChemHighlights(card, myCards) {
 }
 
 // ====== 首页 ======
+const MANAGERS = ['弗格森','瓜迪奥拉','穆里尼奥','克洛普','安切洛蒂','齐达内','温格','里皮','西蒙尼','图赫尔','孔蒂','滕哈赫'];
+let selectedMgr = '';
+
 function renderHome() {
   const code = new URLSearchParams(location.search).get('room')||'';
+  const mgrBtns = MANAGERS.map(n=>{
+    const sel = n===selectedMgr;
+    return `<button onclick="pickMgr('${n}')" style="padding:8px 12px;border-radius:10px;border:2px solid ${sel?'var(--green)':'rgba(0,0,0,0.06)'};background:${sel?'rgba(27,138,74,0.1)':'#fff'};font-size:13px;font-weight:${sel?'800':'600'};color:${sel?'var(--green)':'var(--text)'};cursor:pointer;transition:all .2s">${n}</button>`;
+  }).join('');
+
   app.innerHTML = `<div class="home fade-in">
     <div class="home-icon">⚽</div>
     <div class="home-title">世界杯球星竞拍赛</div>
     <div class="home-sub">4-2-3-1阵容 · 11轮选卡 · 羁绊加成</div>
-    <input class="home-name" id="nameInput" placeholder="输入你的昵称" maxlength="8">
+    <div style="font-size:13px;color:var(--text-sub);margin-bottom:8px">选择你的教练身份</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:340px;margin-bottom:16px">${mgrBtns}</div>
+    <input type="hidden" id="nameInput" value="${selectedMgr}">
     <button class="btn btn-primary btn-block" style="max-width:280px" onclick="createRoom()">🏟️ 创建房间</button>
     <div class="home-or">— 或加入好友 —</div>
     <input class="home-input" id="codeInput" placeholder="房间号" maxlength="4" value="${code}">
@@ -71,6 +81,8 @@ function renderHome() {
     <button class="btn btn-outline btn-block" style="max-width:280px" onclick="soloPlay()">🤖 单人模式</button>
   </div>`;
 }
+
+function pickMgr(name) { selectedMgr = name; renderHome(); }
 
 function renderLobby() {
   const av = ['⚽','🏆','🥇','🎯'];
@@ -270,12 +282,17 @@ function renderRankings() {
 // ====== 操作 ======
 function skipReveal() { socket.emit('skip-reveal'); }
 function selectCard(idx) { if(!state.hasBid) { state.selectedCard=idx; render(); } }
-function soloPlay() { socket.emit('solo-play',{playerName:$('#nameInput')?.value.trim()||'玩家'+Math.floor(Math.random()*100)}); }
-function createRoom() { socket.emit('create-room',{playerName:$('#nameInput')?.value.trim()||'玩家'+Math.floor(Math.random()*100)}); }
+function getMyName() {
+  if(selectedMgr) return selectedMgr;
+  return MANAGERS[Math.floor(Math.random()*MANAGERS.length)];
+}
+function soloPlay() { const n=getMyName(); selectedMgr=n; socket.emit('solo-play',{playerName:n}); }
+function createRoom() { const n=getMyName(); if(!selectedMgr){toast('请先选择教练');return;} socket.emit('create-room',{playerName:n}); }
 function joinRoom() {
   const code=$('#codeInput')?.value.trim();
   if(!code||code.length!==4)return toast('请输入4位房间号');
-  socket.emit('join-room',{code,playerName:$('#nameInput')?.value.trim()||'玩家'+Math.floor(Math.random()*100)});
+  const n=getMyName(); if(!selectedMgr){toast('请先选择教练');return;}
+  socket.emit('join-room',{code,playerName:n});
 }
 function submitBid() {
   const inp=$('#bidInput'); if(!inp)return;
