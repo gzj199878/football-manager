@@ -1,0 +1,129 @@
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--green:#1b8a4a;--green-light:#2ecc71;--gold:#f1c40f;--gold-dark:#d4a106;--blue:#3498db;--red:#e74c3c;--text:#1e293b;--text-sub:#64748b;--bg:#f0f4f0;--card-bg:#fff;--shadow:0 4px 20px rgba(0,0,0,0.08)}
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+.app{max-width:420px;margin:0 auto;padding:12px;min-height:100vh;display:flex;flex-direction:column}
+
+/* 通用 */
+.btn{padding:14px 28px;border:none;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;transition:all .2s;letter-spacing:1px}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,var(--green),var(--green-light));color:#fff;box-shadow:0 4px 15px rgba(27,138,74,0.3)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-dark),var(--gold));color:#fff;box-shadow:0 4px 15px rgba(241,196,15,0.3)}
+.btn-outline{background:#fff;border:2px solid var(--green);color:var(--green)}
+.btn-sm{padding:10px 20px;font-size:14px;border-radius:10px}
+.btn-block{width:100%}
+
+/* 首页 */
+.home{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+.home-icon{font-size:72px;margin-bottom:10px}
+.home-title{font-size:26px;font-weight:900;background:linear-gradient(135deg,var(--green),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.home-sub{font-size:13px;color:var(--text-sub);margin:6px 0 30px;letter-spacing:2px}
+.home-input{width:100%;max-width:280px;padding:14px;border:2px solid rgba(0,0,0,0.08);border-radius:14px;font-size:18px;font-weight:600;text-align:center;letter-spacing:8px;outline:none;margin:12px 0;transition:border-color .2s}
+.home-input:focus{border-color:var(--green)}
+.home-input::placeholder{letter-spacing:2px;font-weight:400;color:#ccc}
+.home-or{color:var(--text-sub);font-size:13px;margin:16px 0}
+.home-name{width:100%;max-width:280px;padding:12px;border:2px solid rgba(0,0,0,0.08);border-radius:12px;font-size:15px;text-align:center;outline:none;margin-bottom:16px}
+.home-name:focus{border-color:var(--green)}
+
+/* 等待室 */
+.lobby{flex:1;display:flex;flex-direction:column;align-items:center;padding-top:40px}
+.lobby-code{font-size:48px;font-weight:900;letter-spacing:12px;color:var(--green);margin:10px 0}
+.lobby-hint{font-size:13px;color:var(--text-sub);margin-bottom:24px}
+.lobby-players{width:100%;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0}
+.lobby-player{width:140px;padding:16px;background:#fff;border-radius:16px;text-align:center;border:2px solid rgba(0,0,0,0.06);box-shadow:var(--shadow)}
+.lobby-player.empty{border:2px dashed rgba(0,0,0,0.1);background:transparent;color:#ccc}
+.lp-avatar{font-size:36px;margin-bottom:4px}
+.lp-name{font-size:14px;font-weight:700}
+.lobby-share{margin-top:20px}
+.lobby-waiting{font-size:14px;color:var(--text-sub);margin-top:16px;animation:pulse 1.5s ease infinite}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* 竞拍 */
+.auction{flex:1;display:flex;flex-direction:column}
+.au-header{display:flex;justify-content:space-between;align-items:center;padding:8px 0;margin-bottom:8px}
+.au-round{font-size:15px;font-weight:800;color:var(--green)}
+.au-timer{font-size:28px;font-weight:900;min-width:50px;text-align:center}
+.au-timer.warn{color:var(--gold-dark)}
+.au-timer.danger{color:var(--red)}
+.au-budget{font-size:14px;font-weight:700;color:var(--gold-dark)}
+
+/* 球星卡 */
+.cards-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+.star-card{background:#fff;border-radius:14px;padding:12px;border:2px solid rgba(0,0,0,0.06);box-shadow:var(--shadow);text-align:center;position:relative;transition:all .3s}
+.star-card.gold{border-color:var(--gold);box-shadow:0 4px 20px rgba(241,196,15,0.2)}
+.sc-pos{position:absolute;top:8px;left:8px;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:800;color:#fff}
+.sc-pos.FW{background:var(--red)}.sc-pos.MF{background:var(--green)}.sc-pos.DF{background:var(--blue)}.sc-pos.GK{background:#f39c12}
+.sc-rating{position:absolute;top:8px;right:8px;font-size:22px;font-weight:900;color:var(--gold-dark)}
+.sc-country{font-size:32px;margin:4px 0}
+.sc-name{font-size:16px;font-weight:800;margin:2px 0}
+.sc-nameen{font-size:11px;color:var(--text-sub)}
+
+/* 出价区 */
+.bid-area{margin-top:auto;padding:12px 0}
+.bid-status{display:flex;gap:6px;justify-content:center;margin-bottom:10px}
+.bid-dot{width:36px;height:36px;border-radius:50%;background:#f1f5f9;border:2px solid rgba(0,0,0,0.06);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--text-sub)}
+.bid-dot.done{background:var(--green);border-color:var(--green);color:#fff}
+.bid-dot.me{border-color:var(--gold)}
+.bid-input-row{display:flex;gap:8px}
+.bid-input{flex:1;padding:14px;border:2px solid rgba(0,0,0,0.08);border-radius:14px;font-size:20px;font-weight:700;text-align:center;outline:none}
+.bid-input:focus{border-color:var(--green)}
+.bid-quick{display:flex;gap:6px;margin-top:8px;justify-content:center}
+.bid-quick button{padding:6px 14px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);background:#fff;font-size:12px;font-weight:600;color:var(--text-sub);cursor:pointer}
+.bid-quick button:active{background:var(--green);color:#fff}
+.bid-sent{text-align:center;padding:20px;font-size:16px;font-weight:700;color:var(--green)}
+
+/* 轮结果 */
+.round-res{flex:1;display:flex;flex-direction:column;align-items:center;padding-top:20px}
+.rr-title{font-size:18px;font-weight:800;margin-bottom:16px;color:var(--green)}
+.rr-list{width:100%;display:flex;flex-direction:column;gap:10px}
+.rr-item{display:flex;align-items:center;gap:12px;padding:12px;background:#fff;border-radius:14px;border:2px solid rgba(0,0,0,0.04);box-shadow:var(--shadow)}
+.rr-rank{font-size:24px;font-weight:900;width:36px;text-align:center}
+.rr-rank.r1{color:var(--gold-dark)}.rr-rank.r2{color:#94a3b8}
+.rr-info{flex:1}
+.rr-name{font-size:14px;font-weight:700}
+.rr-bid{font-size:12px;color:var(--text-sub)}
+.rr-card{text-align:right}
+.rr-card-name{font-size:14px;font-weight:700}
+.rr-card-rating{font-size:12px;color:var(--gold-dark);font-weight:800}
+
+/* 对战 */
+.battle{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.battle-title{font-size:20px;font-weight:900;margin-bottom:20px;color:var(--green)}
+.battle-vs{display:flex;align-items:center;gap:16px;margin:16px 0}
+.bv-player{text-align:center;min-width:120px}
+.bv-name{font-size:16px;font-weight:800;margin-bottom:4px}
+.bv-rating{font-size:28px;font-weight:900}
+.bv-dice{font-size:13px;color:var(--text-sub);margin-top:2px}
+.bv-vs{font-size:24px;font-weight:900;color:var(--red)}
+.bv-winner{color:var(--gold-dark)}
+.bv-loser{color:#94a3b8;opacity:.6}
+
+/* 排名 */
+.rankings{flex:1;display:flex;flex-direction:column;align-items:center;padding-top:20px}
+.rank-title{font-size:24px;font-weight:900;margin-bottom:20px}
+.rank-list{width:100%;display:flex;flex-direction:column;gap:10px}
+.rank-item{display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border-radius:16px;box-shadow:var(--shadow)}
+.rank-item.champion{background:linear-gradient(135deg,rgba(241,196,15,0.1),rgba(241,196,15,0.02));border:2px solid rgba(241,196,15,0.3)}
+.rank-place{font-size:28px;width:44px;text-align:center}
+.rank-info{flex:1}
+.rank-name{font-size:16px;font-weight:800}
+.rank-rating{font-size:13px;color:var(--text-sub)}
+.rank-cards{display:flex;gap:3px;margin-top:4px}
+.rank-mini{padding:2px 6px;border-radius:4px;font-size:10px;font-weight:700;color:#fff}
+.rank-mini.FW{background:var(--red)}.rank-mini.MF{background:var(--green)}.rank-mini.DF{background:var(--blue)}.rank-mini.GK{background:#f39c12}
+.rank-actions{display:flex;gap:10px;margin-top:24px}
+
+/* 玩家信息栏 */
+.players-bar{display:flex;gap:4px;margin-bottom:8px}
+.pb-item{flex:1;padding:6px 4px;background:#fff;border-radius:10px;text-align:center;border:2px solid transparent;font-size:11px}
+.pb-item.me{border-color:var(--green)}
+.pb-name{font-weight:700;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb-budget{color:var(--gold-dark);font-weight:800;font-size:13px}
+.pb-cards{color:var(--text-sub);font-size:10px}
+
+/* Toast */
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);padding:12px 24px;background:rgba(0,0,0,0.8);color:#fff;border-radius:12px;font-size:14px;font-weight:600;z-index:100;animation:toastIn .3s ease}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(-10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+
+/* 动画 */
+.fade-in{animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
